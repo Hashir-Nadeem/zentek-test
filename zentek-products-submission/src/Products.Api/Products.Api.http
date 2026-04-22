@@ -1,0 +1,24 @@
+@baseUrl = http://localhost:5088
+@apiKey = local-dev-api-key
+
+GET {{baseUrl}}/health
+
+###
+GET {{baseUrl}}/api/products
+X-Api-Key: {{apiKey}}
+
+###
+GET {{baseUrl}}/api/products/colour/blue
+X-Api-Key: {{apiKey}}
+
+###
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "name": "Desk Lamp",
+  "colour": "White",
+  "price": 25.00,
+  "sku": "HOME-WHT-123"
+}
